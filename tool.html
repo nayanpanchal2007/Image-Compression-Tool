@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Compress your images online for free. Reduce image size without losing quality. Fast, secure, and SEO-friendly image compressor tool." />
+  <meta name="keywords" content="image compressor, compress image, reduce image size, image optimization, webp converter, jpg to webp, png to jpg, free image tool" />
+  <meta name="author" content="Your Name" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:title" content="Free Image Compression Tool - Reduce Size Instantly" />
+  <meta property="og:description" content="Compress JPG, PNG, WebP images online for free. Optimize images for websites, SEO, and faster loading." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourwebsite.com/image-compressor" />
+  <meta property="og:image" content="https://yourwebsite.com/preview-image.jpg" />
+
+  <!-- Page Title -->
+  <title>Free Image Compressor - Reduce Image Size Online | Fast & Secure</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖼️</text></svg>">
+
+  <!-- Inline Styles -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #1a73e8;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.5rem;
+      color: #333;
+      margin: 20px 0 10px;
+    }
+    p {
+      margin-bottom: 15px;
+      color: #555;
+    }
+    .tool {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    .upload-area {
+      border: 2px dashed #1a73e8;
+      border-radius: 8px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .upload-area:hover {
+      background: #f0f7ff;
+    }
+    .upload-area input {
+      display: none;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+    .result {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .image-box {
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fff;
+      max-width: 400px;
+    }
+    .image-box img {
+      max-width: 100%;
+      border-radius: 5px;
+      display: block;
+    }
+    .info {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .ad-container {
+      text-align: center;
+      margin: 30px 0;
+      padding: 15px;
+      background: #f1f1f1;
+      border-radius: 8px;
+      border: 1px dashed #ccc;
+    }
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+    .quality-slider {
+      width: 100%;
+      margin: 15px 0;
+    }
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>🖼️ Free Image Compressor</h1>
+      <p>Reduce image size instantly — no installation, no sign-up, 100% free.</p>
+    </header>
+
+    <!-- SEO Intro -->
+    <section>
+      <p>
+        Our <strong>Image Compression Tool</strong> helps you reduce the file size of JPG, PNG, and WebP images 
+        without visible quality loss. Perfect for websites, blogs, SEO optimization, and social media. 
+        Compress images in seconds and improve page load speed.
+      </p>
+      <p>
+        <strong>How it works:</strong> Upload your image, adjust compression quality, and download the optimized version.
+      </p>
+    </section>
+
+    <!-- AdMob / AdSense Placeholder -->
+    <div class="ad-container">
+      <!-- Replace with your AdMob/AdSense code -->
+      <div style="height: 50px; background: #eee; line-height: 50px; color: #888;">
+        📢 Ad Space - Monetized via AdMob / AdSense
+      </div>
+    </div>
+
+    <!-- Tool Section -->
+    <section class="tool">
+      <h2>Compress Your Image</h2>
+      <p>Supports JPG, PNG, WebP (Max 10MB).</p>
+
+      <!-- Upload Area -->
+      <div class="upload-area" id="uploadArea">
+        <p>📤 Drag & drop your image here</p>
+        <p>or</p>
+        <button>Select Image</button>
+        <input type="file" id="imageInput" accept="image/*" />
+      </div>
+
+      <!-- Quality Slider -->
+      <label for="quality">Compression Quality: <span id="qualityValue">80%</span></label>
+      <input type="range" id="quality" class="quality-slider" min="10" max="95" value="80" />
+
+      <!-- Compress Button -->
+      <button id="compressBtn" disabled>Compress Image</button>
+
+      <!-- Result -->
+      <div class="result" id="result"></div>
+    </section>
+
+    <!-- SEO Content -->
+    <section>
+      <h2>Why Use Our Image Compressor?</h2>
+      <p>
+        Large images slow down your website. Google ranks fast websites higher. 
+        By compressing images, you improve <strong>SEO, user experience, and loading speed</strong>.
+      </p>
+      <p><strong>Benefits:</strong></p>
+      <ul>
+        <li>✅ Reduce image size by up to 80%</li>
+        <li>✅ Maintain high visual quality</li>
+        <li>✅ No registration or email required</li>
+        <li>✅ Works on mobile and desktop</li>
+        <li>✅ 100% client-side processing (your images stay private)</li>
+      </ul>
+    </section>
+
+    <!-- AdMob / AdSense Placeholder -->
+    <div class="ad-container">
+      <div style="height: 50px; background: #eee; line-height: 50px; color: #888;">
+        📢 Ad Space - Monetized via AdMob / AdSense
+      </div>
+    </div>
+
+    <!-- FAQ Section for SEO -->
+    <section>
+      <h2>FAQ</h2>
+      <p><strong>Q: Is this tool really free?</strong><br>
+      A: Yes! No hidden fees or subscriptions.</p>
+
+      <p><strong>Q: Do you store my images?</strong><br>
+      A: No. All processing happens in your browser. We never upload or save your files.</p>
+
+      <p><strong>Q: What image formats are supported?</strong><br>
+      A: JPG, PNG, and WebP.</p>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Free Image Compressor Tool. All rights reserved.</p>
+      <p>Optimize images for SEO, speed, and better user experience.</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript for Image Compression -->
+  <script>
+    const uploadArea = document.getElementById("uploadArea");
+    const imageInput = document.getElementById("imageInput");
+    const compressBtn = document.getElementById("compressBtn");
+    const qualitySlider = document.getElementById("quality");
+    const qualityValue = document.getElementById("qualityValue");
+    const resultDiv = document.getElementById("result");
+
+    let originalImage = null;
+
+    // Show quality value
+    qualitySlider.addEventListener("input", () => {
+      qualityValue.textContent = `${qualitySlider.value}%`;
+    });
+
+    // Handle file selection
+    uploadArea.addEventListener("click", () => imageInput.click());
+    uploadArea.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = "#0d5bbd";
+    });
+    uploadArea.addEventListener("dragleave", () => {
+      uploadArea.style.borderColor = "#1a73e8";
+    });
+    uploadArea.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = "#1a73e8";
+      if (e.dataTransfer.files.length) {
+        imageInput.files = e.dataTransfer.files;
+        handleImage(e.dataTransfer.files[0]);
+      }
+    });
+    imageInput.addEventListener("change", (e) => {
+      if (e.target.files[0]) handleImage(e.target.files[0]);
+    });
+
+    function handleImage(file) {
+      if (!file.type.match("image.*")) return alert("Please select an image file.");
+      if (file.size > 10 * 1024 * 1024) return alert("File too large (max 10MB).");
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        originalImage = e.target.result;
+        compressBtn.disabled = false;
+        displayImage(originalImage, "Original", file.size);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Display image
+    function displayImage(src, label, fileSize) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+
+        const sizeText = formatBytes(fileSize);
+        const imgBox = document.createElement("div");
+        imgBox.className = "image-box";
+        imgBox.innerHTML = `
+          <img src="${src}" alt="${label}">
+          <div class="info">
+            <div>${label}</div>
+            <div>${img.width} × ${img.height}</div>
+            <div>${sizeText}</div>
+          </div>
+        `;
+        resultDiv.appendChild(imgBox);
+      };
+      img.src = src;
+    }
+
+    // Format bytes to KB/MB
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " bytes";
+      else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+      else return (bytes / 1048576).toFixed(1) + " MB";
+    }
+
+    // Compress image
+    compressBtn.addEventListener("click", () => {
+      if (!originalImage) return;
+
+      resultDiv.innerHTML = ""; // Clear previous results
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+
+        // Get quality from slider
+        const quality = qualitySlider.value / 100;
+
+        // Convert to compressed JPEG
+        canvas.toBlob(
+          (blob) => {
+            const url = URL.createObjectURL(blob);
+            displayImage(url, "Compressed", blob.size);
+          },
+          "image/jpeg",
+          quality
+        );
+      };
+      img.src = originalImage;
+    });
+  </script>
+</body>
+</html>
